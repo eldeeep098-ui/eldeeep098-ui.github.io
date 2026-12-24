@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ليالي القاهرة | حجز أماكن السهر</title>
   <meta name="description" content="احجز ليلتك في العجوزة أو المهندسين أو الجيزة وتواصل معنا على واتساب.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23080914' stroke='%2359ccff' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='29' font-weight='700' fill='%23f4cf3e'%3ENC%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="images/night-club-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marhey:wght@600;700&display=swap" rel="stylesheet">
@@ -16,11 +16,11 @@
     body { margin:0; min-height:100vh; color:#fff; font-family:"Cairo",Tahoma,Arial,sans-serif; background:radial-gradient(circle at 15% 8%,#24204b 0,transparent 32%),radial-gradient(circle at 85% 30%,#551735 0,transparent 28%),#080914; }
     main { width:min(760px,100%); margin:auto; padding:0 16px 48px; }
     .hero { min-height:calc(100vh - 18px); margin-bottom:24px; padding:18px; border-radius:0 0 28px 28px; text-align:center; display:flex; flex-direction:column; align-items:center; background:radial-gradient(ellipse at 50% 38%,#35174a 0%,#100819 48%,#030306 100%); box-shadow:0 18px 45px #0008; }
-    .topbar { width:100%; display:grid; grid-template-columns:44px 1fr 66px; align-items:center; gap:8px; direction:ltr; }
+    .topbar { width:100%; display:grid; grid-template-columns:44px 1fr 82px; align-items:center; gap:8px; direction:ltr; }
     .menu { color:white; text-decoration:none; font-size:28px; width:42px; height:42px; display:grid; place-items:center; }
     .brand { direction:rtl; min-height:68px; border:1px solid #55cfff; border-radius:12px; display:grid; place-items:center; font-weight:900; color:#f8e4ad; line-height:1.25; }
     .brand b { display:block; color:#8feaff; font-family:"Cairo",sans-serif; letter-spacing:1px; font-size:12px; }
-    .logo { width:66px; height:66px; border-radius:50%; border:3px solid #55cfff; display:grid; place-items:center; box-shadow:0 0 20px #55cfff88; background:#080914; color:var(--gold); font-size:32px; font-family:Georgia,serif; }
+    .logo { display:block; width:82px; height:82px; border-radius:14px; object-fit:contain; }
     .hero-content { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; }
     .kicker { border:1px solid #c77bff; border-radius:999px; padding:10px 18px; color:#f3dcff; font-size:13px; letter-spacing:2px; }
     h1 { margin:20px 0 10px; color:var(--gold); font-family:"Marhey","Cairo",sans-serif; font-size:clamp(38px,9vw,64px); line-height:1.3; text-shadow:0 8px 30px #f4cf3e22; }
@@ -61,7 +61,7 @@
     .phone { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px; }
     .pill { padding:8px 12px; border:1px solid #ffffff20; border-radius:999px; color:#e7e7f5; text-decoration:none; }
     footer { text-align:center; color:#898ba6; font-size:13px; padding:18px 0 0; }
-    @media(max-width:560px){ main{padding-inline:0}.hero{border-radius:0 0 20px 20px}.venues{grid-template-columns:1fr}.card{margin-inline:12px}.topbar{grid-template-columns:38px 1fr 62px}.logo{width:62px;height:62px}.year{width:48px;height:48px}.brand{min-height:66px}.hero-content{padding:10px} }
+    @media(max-width:560px){ main{padding-inline:0}.hero{border-radius:0 0 20px 20px}.venues{grid-template-columns:1fr}.card{margin-inline:12px}.topbar{grid-template-columns:38px 1fr 76px}.logo{width:76px;height:76px}.year{width:48px;height:48px}.brand{min-height:66px}.hero-content{padding:10px} }
     @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto}.primary,.primary:before{animation:none}.social a,.primary{transition:none} }
   </style>
 </head>
@@ -71,7 +71,7 @@
     <div class="topbar">
       <a class="menu" href="#venues" aria-label="استكشف الأماكن">☰</a>
       <div class="brand">ليالي القاهرة <b>Night Club</b></div>
-      <div class="logo">NC</div>
+      <img class="logo" src="images/night-club-logo.png" alt="شعار ليالي القاهرة" width="82" height="82">
     </div>
     <div class="hero-content">
       <div class="kicker">مرحبًا بك في ليالي القاهرة</div>
