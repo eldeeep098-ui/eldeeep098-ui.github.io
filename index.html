@@ -75,9 +75,11 @@
     button { border:0; cursor:pointer; }
     .phone { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px; }
     .pill { padding:8px 12px; border:1px solid #ffffff20; border-radius:999px; color:#e7e7f5; text-decoration:none; }
+    .phone a[href^="tel:"] { color:#75f5a1; border-color:#25d36688; box-shadow:0 0 10px #25d36655; animation:phoneNumberShake 1.6s ease-in-out infinite; }
+    @keyframes phoneNumberShake { 0%,80%,100%{transform:translateX(0) rotate(0)} 84%{transform:translateX(-1px) rotate(-1deg)} 88%{transform:translateX(1px) rotate(1deg)} 92%{transform:translateX(-1px) rotate(-1deg)} 96%{transform:translateX(1px) rotate(1deg)} }
     footer { text-align:center; color:#898ba6; font-size:13px; padding:18px 0 0; }
     @media(max-width:560px){ main{padding-inline:0}.hero{border-radius:0 0 20px 20px}.venues{grid-template-columns:1fr}.card{margin-inline:12px}.topbar{grid-template-columns:38px 1fr 76px}.logo-shell{width:76px;height:76px}.logo{width:70px;height:70px}.year{width:48px;height:48px}.brand{min-height:66px}.hero-content{padding:10px} }
-    @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto}.brand,.logo-shell,.logo-shell:before,.new-year-message,.primary,.primary:before,.explore,.price > span{animation:none}.social a,.primary,.explore{transition:none} }
+    @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto}.brand,.logo-shell,.logo-shell:before,.new-year-message,.primary,.primary:before,.explore,.price > span,.phone a[href^="tel:"]{animation:none}.social a,.primary,.explore{transition:none} }
   </style>
 </head>
 <body>
