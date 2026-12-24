@@ -3,9 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080914">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ليالي القاهرة">
+  <meta property="og:title" content="ليالي القاهرة | Night Club">
+  <meta property="og:description" content="احجز ليلتك في العجوزة أو المهندسين أو الجيزة وتواصل معنا على واتساب.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/apple-touch-icon.png">
   <title>ليالي القاهرة | حجز أماكن السهر</title>
   <meta name="description" content="احجز ليلتك في العجوزة أو المهندسين أو الجيزة وتواصل معنا على واتساب.">
   <link rel="icon" type="image/png" href="images/night-club-logo.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marhey:wght@600;700&display=swap" rel="stylesheet">
@@ -163,6 +173,11 @@
 <script>
 document.querySelectorAll('.book').forEach(function(link){link.addEventListener('click',function(){document.querySelector('[name="location"]').value=link.dataset.location;});});
 document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(e.target);const m=['طلب حجز - ليالي القاهرة','الاسم: '+String(d.get('guestName')).trim(),'عدد الأفراد: '+String(d.get('guests')).trim(),'رقم التلفون: '+String(d.get('phone')).trim(),'ميعاد الوصول: '+String(d.get('arrival')).trim().replace('T',' الساعة '),'المكان: '+String(d.get('location')).trim()].join('\n');window.location.href='https://wa.me/201027316828?text='+encodeURIComponent(m);});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
