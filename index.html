@@ -16,14 +16,14 @@
     body { margin:0; min-height:100vh; color:#fff; font-family:"Cairo",Tahoma,Arial,sans-serif; background:radial-gradient(circle at 15% 8%,#24204b 0,transparent 32%),radial-gradient(circle at 85% 30%,#551735 0,transparent 28%),#080914; }
     main { width:min(760px,100%); margin:auto; padding:0 16px 48px; }
     .hero { min-height:calc(100vh - 18px); margin-bottom:24px; padding:18px; border-radius:0 0 28px 28px; text-align:center; display:flex; flex-direction:column; align-items:center; background:radial-gradient(ellipse at 50% 38%,#35174a 0%,#100819 48%,#030306 100%); box-shadow:0 18px 45px #0008; }
-    .topbar { width:100%; display:grid; grid-template-columns:44px 1fr 90px; align-items:center; gap:8px; direction:ltr; }
+    .topbar { width:100%; display:grid; grid-template-columns:44px 1fr 82px; align-items:center; gap:8px; direction:ltr; }
     .menu { color:white; text-decoration:none; font-size:28px; width:42px; height:42px; display:grid; place-items:center; }
     .brand { direction:rtl; min-height:68px; padding:6px 10px; border:1px solid #55cfff; border-radius:20px; display:grid; place-items:center; background:linear-gradient(135deg,#10182bdd,#201333e8); font-size:clamp(16px,4vw,20px); font-weight:900; color:#fff0bd; line-height:1.25; text-shadow:0 0 10px #f4cf3e66; animation:brandGlow 3s ease-in-out infinite; }
     .brand b { display:block; color:#9eeaff; font-family:"Cairo",sans-serif; letter-spacing:.4px; font-size:13px; text-shadow:0 0 10px #59ccffbb; }
     @keyframes brandGlow { 0%,100%{transform:translateY(0);border-color:#59ccff;box-shadow:0 0 10px #59ccff66,0 0 20px #59ccff33} 50%{transform:translateY(-2px);border-color:#e44cff;box-shadow:0 0 14px #e44cff99,0 0 28px #e44cff55} }
-    .logo-shell { position:relative; isolation:isolate; display:grid; place-items:center; width:90px; height:90px; overflow:hidden; border-radius:50%; background:radial-gradient(circle at 32% 22%,#8df2ff 0,#2799eb 25%,#1459b9 58%,#07163c 100%); box-shadow:0 0 18px #3ad9ff,0 0 34px #1478ff99; animation:logoGlow 2.8s ease-in-out infinite; }
+    .logo-shell { position:relative; isolation:isolate; display:grid; place-items:center; width:82px; height:82px; overflow:hidden; border-radius:50%; background:radial-gradient(circle at 32% 22%,#8df2ff 0,#2799eb 25%,#1459b9 58%,#07163c 100%); box-shadow:0 0 18px #3ad9ff,0 0 34px #1478ff99; animation:logoGlow 2.8s ease-in-out infinite; }
     .logo-shell:before { content:""; position:absolute; inset:0; z-index:0; background-image:radial-gradient(circle at 12% 22%,#f24cff 0 1.5px,transparent 2.5px),radial-gradient(circle at 82% 18%,#f7c8ff 0 1px,transparent 2px),radial-gradient(circle at 18% 78%,#b84dff 0 1.5px,transparent 2.5px),radial-gradient(circle at 88% 76%,#f24cff 0 1px,transparent 2px),radial-gradient(circle at 50% 8%,#9df4ff 0 1px,transparent 2px); animation:logoSparkle 1.7s ease-in-out infinite alternate; }
-    .logo { position:relative; z-index:1; display:block; width:70px; height:70px; border:2px solid #68e4ff; border-radius:50%; object-fit:cover; }
+    .logo { position:relative; z-index:1; display:block; width:76px; height:76px; border:2px solid #68e4ff; border-radius:50%; object-fit:cover; }
     @keyframes logoGlow { 0%,100%{box-shadow:0 0 14px #35d7ff,0 0 28px #1478ff88} 50%{box-shadow:0 0 22px #59eaff,0 0 40px #167dffcc} }
     @keyframes logoSparkle { from{opacity:.55} to{opacity:1} }
     .hero-content { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; }
@@ -76,7 +76,7 @@
     .phone { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px; }
     .pill { padding:8px 12px; border:1px solid #ffffff20; border-radius:999px; color:#e7e7f5; text-decoration:none; }
     footer { text-align:center; color:#898ba6; font-size:13px; padding:18px 0 0; }
-    @media(max-width:560px){ main{padding-inline:0}.hero{border-radius:0 0 20px 20px}.venues{grid-template-columns:1fr}.card{margin-inline:12px}.topbar{grid-template-columns:38px 1fr 82px}.logo-shell{width:82px;height:82px}.logo{width:62px;height:62px}.year{width:48px;height:48px}.brand{min-height:66px}.hero-content{padding:10px} }
+    @media(max-width:560px){ main{padding-inline:0}.hero{border-radius:0 0 20px 20px}.venues{grid-template-columns:1fr}.card{margin-inline:12px}.topbar{grid-template-columns:38px 1fr 76px}.logo-shell{width:76px;height:76px}.logo{width:70px;height:70px}.year{width:48px;height:48px}.brand{min-height:66px}.hero-content{padding:10px} }
     @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto}.brand,.logo-shell,.logo-shell:before,.new-year-message,.primary,.primary:before,.explore,.price > span{animation:none}.social a,.primary,.explore{transition:none} }
   </style>
 </head>
@@ -86,7 +86,7 @@
     <div class="topbar">
       <a class="menu" href="#venues" aria-label="استكشف الأماكن">☰</a>
       <div class="brand">ليالي القاهرة <b>Night Club</b></div>
-      <div class="logo-shell"><img class="logo" src="images/night-club-logo.png" alt="شعار ليالي القاهرة" width="70" height="70"></div>
+      <div class="logo-shell"><img class="logo" src="images/night-club-logo.png" alt="شعار ليالي القاهرة" width="76" height="76"></div>
     </div>
     <div class="hero-content">
       <div class="kicker">مرحبًا بك في ليالي القاهرة</div>
