@@ -45,8 +45,9 @@
     .venues { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
     .venue { overflow:hidden; border:1px solid #ffffff20; border-radius:18px; background:#17192e; }
     .venue-head { height:150px; display:flex; align-items:flex-end; padding:16px; background:linear-gradient(135deg,#3d294d,#15182d); position:relative; }
-    .venue-head:before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 70% 30%,#55cfff22,transparent 30%); }
-    .venue-head h3 { position:relative; margin:0; font-size:22px; text-shadow:0 2px 8px #000; }
+    .venue-head:before { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#080914c9,transparent 70%),radial-gradient(circle at 70% 30%,#55cfff22,transparent 30%); }
+    .venue-head img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 55%; }
+    .venue-head h3 { position:relative; z-index:1; margin:0; font-size:22px; text-shadow:0 2px 8px #000; }
     .venue-body { padding:16px; }
     .price { display:flex; justify-content:space-between; align-items:center; margin:8px 0; color:#f1edf5; }
     .price strong { color:#ffd52f; font-size:21px; }
@@ -97,7 +98,7 @@
     <p>اختار المكان ونوع التيكت المناسب ليك. الأسعار تشمل المشروبات والضيافة الموضحة.</p>
     <div class="venues">
       <article class="venue">
-        <div class="venue-head"><h3>العجوزة</h3></div>
+        <div class="venue-head"><img src="images/agouza-nightclub.jpeg" alt="أجواء السهر والإضاءة في مكان العجوزة" loading="lazy"><h3>العجوزة</h3></div>
         <div class="venue-body">
           <div class="price"><span>تيكت عادي</span><strong>1000 ج</strong></div><div class="included">شاملة مشروبين + طبق فاكهة ومكسرات.</div>
           <div class="price"><span>VIP</span><strong>1500 ج</strong></div><div class="included">شاملة 3 مشروبات فرى + طبق فاكهة ومكسرات.</div>
