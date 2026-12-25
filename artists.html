@@ -35,10 +35,7 @@
     .artist-info { padding:12px; text-align:center; }
     .artist-info h2 { margin:0 0 4px; color:#fff0b1; font-size:20px; }
     .artist-info p { margin:0; color:var(--muted); }
-    .carousel-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:14px; direction:ltr; }
-    .carousel-controls button { min-width:46px; min-height:44px; border:1px solid #55cfff88; border-radius:999px; color:#fff; background:#11182f; font:inherit; font-size:22px; cursor:pointer; }
-    .carousel-controls button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
-    .slide-count { min-width:64px; color:#b9efff; text-align:center; }
+    .slide-count { margin-top:14px; color:#b9efff; text-align:center; direction:ltr; }
     .actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:24px; }
     .action { display:inline-block; padding:12px 18px; border-radius:999px; color:#17100a; background:linear-gradient(105deg,#f7dc52,#d79b10); text-decoration:none; font-weight:900; box-shadow:0 10px 28px #e7b52a38; }
     .action.secondary { color:#fff; border:1px solid #55cfff; background:#11182f; box-shadow:0 0 14px #55cfff55; }
@@ -102,11 +99,7 @@
       </div>
     </article>
   </section>
-  <div class="carousel-controls" aria-label="تقليب صور النجوم">
-    <button id="previousArtist" type="button" aria-label="الصورة السابقة">‹</button>
-    <span class="slide-count" id="slideCount" aria-live="polite">1 من 5</span>
-    <button id="nextArtist" type="button" aria-label="الصورة التالية">›</button>
-  </div>
+  <div class="slide-count" id="slideCount" aria-live="polite">1 من 5</div>
 
   <div class="actions">
     <a class="action" href="index.html#booking">احجز ليلتك الآن</a>
@@ -121,6 +114,7 @@
     const counter = document.getElementById('slideCount');
     let currentIndex = 0;
     let touchStartX = null;
+    let autoplayTimer = null;
 
     function showSlide(index) {
       currentIndex = (index + slides.length) % slides.length;
@@ -130,13 +124,21 @@
       counter.textContent = (currentIndex + 1) + ' من ' + slides.length;
     }
 
-    document.getElementById('previousArtist').addEventListener('click', function () {
-      showSlide(currentIndex - 1);
-    });
-    document.getElementById('nextArtist').addEventListener('click', function () {
-      showSlide(currentIndex + 1);
-    });
+    function startAutoplay() {
+      if (autoplayTimer || document.hidden) return;
+      autoplayTimer = window.setInterval(function () {
+        showSlide(currentIndex + 1);
+      }, 4000);
+    }
+
+    function stopAutoplay() {
+      if (!autoplayTimer) return;
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+
     carousel.addEventListener('touchstart', function (event) {
+      stopAutoplay();
       touchStartX = event.changedTouches[0].clientX;
     }, { passive: true });
     carousel.addEventListener('touchend', function (event) {
@@ -144,7 +146,16 @@
       const distance = event.changedTouches[0].clientX - touchStartX;
       touchStartX = null;
       if (Math.abs(distance) > 45) showSlide(currentIndex + (distance > 0 ? -1 : 1));
+      startAutoplay();
     }, { passive: true });
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopAutoplay();
+      else startAutoplay();
+    });
+
+    startAutoplay();
   }());
 </script>
 </body>
