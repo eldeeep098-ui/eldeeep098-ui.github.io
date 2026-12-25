@@ -53,6 +53,9 @@
     .slide-dot { width:8px; height:8px; padding:0; border:1px solid #d7d7ec66; border-radius:999px; background:#777891; cursor:pointer; transition:width .35s ease,background .35s ease,box-shadow .35s ease; }
     .slide-dot.is-active { width:28px; background:linear-gradient(90deg,#59ccff,#c77bff); border-color:transparent; box-shadow:0 0 12px #59ccff99; }
     .slide-count { margin-top:8px; color:#b9efff; text-align:center; direction:ltr; font-size:13px; }
+    .section-divider { margin:38px auto 20px; max-width:420px; text-align:center; }
+    .section-divider .kicker { display:inline-block; border:1px solid #ff77aa; border-radius:999px; padding:8px 16px; color:#ffd9e8; font-size:13px; }
+    .section-divider h2 { margin:12px 0 0; color:#ffb7d2; font-family:"Marhey","Cairo",sans-serif; font-size:clamp(28px,7vw,42px); }
     .actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:24px; }
     .action { display:inline-block; padding:12px 18px; border-radius:999px; color:#17100a; background:linear-gradient(105deg,#f7dc52,#d79b10); text-decoration:none; font-weight:900; box-shadow:0 10px 28px #e7b52a38; }
     .action.secondary { color:#fff; border:1px solid #55cfff; background:#11182f; box-shadow:0 0 14px #55cfff55; }
@@ -128,6 +131,44 @@
     <button class="carousel-arrow" id="previousArtist" type="button" aria-label="النجم السابق">‹</button>
   </div>
   <div class="slide-count" id="slideCount" aria-live="polite">1 من 5</div>
+
+  <section class="section-divider">
+    <span class="kicker">استعراضات راقصة 🔥</span>
+    <h2>الرقاصات</h2>
+  </section>
+
+  <section class="artists" id="dancerCarousel" aria-label="الرقاصات" aria-roledescription="عارض صور">
+    <article class="artist is-active" role="group" aria-roledescription="شريحة">
+      <img src="images/dancer-1.jpeg" alt="راقصة 1" width="600" height="600">
+      <div class="artist-info"><h2>راقصة 1</h2><p>استعراض راقص</p></div>
+    </article>
+    <article class="artist is-after" role="group" aria-roledescription="شريحة">
+      <img src="images/dancer-2.jpeg" alt="راقصة 2" width="600" height="600">
+      <div class="artist-info"><h2>راقصة 2</h2><p>استعراض راقص</p></div>
+    </article>
+    <article class="artist" role="group" aria-roledescription="شريحة">
+      <img src="images/dancer-3.jpeg" alt="راقصة 3" width="600" height="600">
+      <div class="artist-info"><h2>راقصة 3</h2><p>استعراض راقص</p></div>
+    </article>
+    <article class="artist" role="group" aria-roledescription="شريحة">
+      <img src="images/dancer-4.jpeg" alt="راقصة 4" width="600" height="600">
+      <div class="artist-info"><h2>راقصة 4</h2><p>استعراض راقص</p></div>
+    </article>
+    <article class="artist" role="group" aria-roledescription="شريحة">
+      <img src="images/dancer-5.jpeg" alt="راقصة 5" width="600" height="600">
+      <div class="artist-info"><h2>راقصة 5</h2><p>استعراض راقص</p></div>
+    </article>
+    <article class="artist is-before" role="group" aria-roledescription="شريحة">
+      <img src="images/dancer-6.jpeg" alt="راقصة 6" width="600" height="600">
+      <div class="artist-info"><h2>راقصة 6</h2><p>استعراض راقص</p></div>
+    </article>
+  </section>
+  <div class="carousel-controls" aria-label="أزرار التنقل بين الراقصات">
+    <button class="carousel-arrow" id="nextDancer" type="button" aria-label="الراقصة التالية">›</button>
+    <div class="slide-dots" id="dancerDots" aria-label="اختيار الراقصة"></div>
+    <button class="carousel-arrow" id="previousDancer" type="button" aria-label="الراقصة السابقة">‹</button>
+  </div>
+  <div class="slide-count" id="dancerCount" aria-live="polite">1 من 6</div>
 
   <div class="actions">
     <a class="action" href="index.html#booking">احجز ليلتك الآن</a>
@@ -261,6 +302,130 @@
     resetSlideClasses();
     dots.firstElementChild.classList.add('is-active');
     dots.firstElementChild.setAttribute('aria-current', 'true');
+    startAutoplay();
+  }());
+
+  (function () {
+    const carousel = document.getElementById('dancerCarousel');
+    const slides = Array.from(carousel.querySelectorAll('.artist'));
+    const counter = document.getElementById('dancerCount');
+    const dots = document.getElementById('dancerDots');
+    const previousButton = document.getElementById('previousDancer');
+    const nextButton = document.getElementById('nextDancer');
+    let currentIndex = 0;
+    let touchStartX = null;
+    let autoplayTimer = null;
+    let isAnimating = false;
+
+    slides.forEach(function (_, index) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slide-dot';
+      dot.setAttribute('aria-label', 'عرض الراقصة ' + (index + 1));
+      dot.addEventListener('click', function () {
+        if (index !== currentIndex) showSlide(index);
+      });
+      dots.appendChild(dot);
+    });
+
+    function updateDots() {
+      Array.from(dots.children).forEach(function (dot, dotIndex) {
+        dot.classList.toggle('is-active', dotIndex === currentIndex);
+        dot.setAttribute('aria-current', dotIndex === currentIndex ? 'true' : 'false');
+      });
+    }
+
+    function showSlide(index, direction) {
+      if (isAnimating) return;
+      const nextIndex = (index + slides.length) % slides.length;
+      if (nextIndex === currentIndex) return;
+      const moveDirection = direction || (nextIndex > currentIndex ? 1 : -1);
+      isAnimating = true;
+
+      slides.forEach(function (slide) {
+        slide.classList.remove('is-active', 'is-before', 'is-after', 'is-leaving-left', 'is-leaving-right', 'is-entering-from-left', 'is-entering-from-right');
+      });
+      if (moveDirection > 0) {
+        slides[currentIndex].classList.add('is-leaving-right');
+        slides[nextIndex].classList.add('is-entering-from-right');
+      } else {
+        slides[currentIndex].classList.add('is-leaving-left');
+        slides[nextIndex].classList.add('is-entering-from-left');
+      }
+      slides[(nextIndex - 1 + slides.length) % slides.length].classList.add('is-before');
+      slides[(nextIndex + 1) % slides.length].classList.add('is-after');
+      currentIndex = nextIndex;
+      counter.textContent = (currentIndex + 1) + ' من ' + slides.length;
+      updateDots();
+
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          slides[nextIndex].classList.remove('is-entering-from-left', 'is-entering-from-right');
+          slides[nextIndex].classList.add('is-active');
+        });
+      });
+      window.setTimeout(function () {
+        slides.forEach(function (slide, slideIndex) {
+          slide.classList.remove('is-leaving-left', 'is-leaving-right', 'is-entering-from-left', 'is-entering-from-right');
+          if (slideIndex !== currentIndex && slideIndex !== (currentIndex - 1 + slides.length) % slides.length && slideIndex !== (currentIndex + 1) % slides.length) {
+            slide.className = 'artist';
+          }
+        });
+        isAnimating = false;
+      }, 720);
+    }
+
+    function resetSlideClasses() {
+      slides.forEach(function (slide, slideIndex) {
+        slide.className = 'artist';
+        if (slideIndex === currentIndex) slide.classList.add('is-active');
+        else if (slideIndex === (currentIndex - 1 + slides.length) % slides.length) slide.classList.add('is-before');
+        else if (slideIndex === (currentIndex + 1) % slides.length) slide.classList.add('is-after');
+      });
+      updateDots();
+    }
+
+    function startAutoplay() {
+      if (autoplayTimer || document.hidden) return;
+      autoplayTimer = window.setInterval(function () {
+        showSlide(currentIndex + 1, 1);
+      }, 4000);
+    }
+    function stopAutoplay() {
+      if (!autoplayTimer) return;
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+
+    carousel.addEventListener('touchstart', function (event) {
+      stopAutoplay();
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    carousel.addEventListener('touchend', function (event) {
+      if (touchStartX === null) return;
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(distance) > 45) showSlide(currentIndex + (distance > 0 ? -1 : 1), distance > 0 ? -1 : 1);
+      startAutoplay();
+    }, { passive: true });
+    previousButton.addEventListener('click', function () {
+      stopAutoplay();
+      showSlide(currentIndex - 1, -1);
+      startAutoplay();
+    });
+    nextButton.addEventListener('click', function () {
+      stopAutoplay();
+      showSlide(currentIndex + 1, 1);
+      startAutoplay();
+    });
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopAutoplay();
+      else startAutoplay();
+    });
+
+    resetSlideClasses();
     startAutoplay();
   }());
 </script>
