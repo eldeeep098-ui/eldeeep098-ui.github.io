@@ -30,7 +30,7 @@
     .hero p { max-width:520px; margin:0 auto; color:#f5dfaa; line-height:1.9; }
     .artists { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .artist { overflow:hidden; border:1px solid #ffffff20; border-radius:22px; background:#121426dd; box-shadow:0 12px 30px #0003; }
-    .artist img { display:block; width:100%; height:auto; object-fit:cover; object-position:center; background:#090b19; }
+    .artist img { display:block; width:100%; height:300px; object-fit:cover; object-position:center; background:#090b19; }
     .artist-info { padding:12px; text-align:center; }
     .artist-info h2 { margin:0 0 4px; color:#fff0b1; font-size:20px; }
     .artist-info p { margin:0; color:var(--muted); }
@@ -44,6 +44,7 @@
       .logo-shell { width:76px; height:76px; }
       .logo { width:70px; height:70px; }
       .artists { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .artist img { height:220px; }
     }
   </style>
 </head>
@@ -63,7 +64,35 @@
 
   <section class="artists" aria-label="المطربين والرقاصات">
     <article class="artist">
-      <img src="images/ahmed-sheba.jpeg" alt="النجم أحمد شيبه" width="600" height="600">
+      <img src="images/esam-sasa.jpeg" alt="المطرب عصام صاصا" width="1087" height="1447" loading="lazy" decoding="async">
+      <div class="artist-info">
+        <h2>عصام صاصا</h2>
+        <p>مطرب</p>
+      </div>
+    </article>
+    <article class="artist">
+      <img src="images/reda-elbhrawy.jpeg" alt="المطرب رضا البحراوي" width="2048" height="2048" loading="lazy" decoding="async">
+      <div class="artist-info">
+        <h2>رضا البحراوي</h2>
+        <p>مطرب</p>
+      </div>
+    </article>
+    <article class="artist">
+      <img src="images/ahmed-moza.jpeg" alt="المطرب أحمد موزة" width="1206" height="1208" loading="lazy" decoding="async">
+      <div class="artist-info">
+        <h2>أحمد موزة</h2>
+        <p>مطرب</p>
+      </div>
+    </article>
+    <article class="artist">
+      <img src="images/rahma-mohsen.jpeg" alt="المطربة رحمة محسن" width="1147" height="1700" loading="lazy" decoding="async">
+      <div class="artist-info">
+        <h2>رحمة محسن</h2>
+        <p>مطربة</p>
+      </div>
+    </article>
+    <article class="artist">
+      <img src="images/ahmed-sheba.jpeg" alt="النجم أحمد شيبه" width="600" height="600" loading="lazy" decoding="async">
       <div class="artist-info">
         <h2>أحمد شيبه</h2>
         <p>مطرب السهرات والمهرجانات</p>
