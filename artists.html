@@ -35,6 +35,8 @@
     .artist.is-after { z-index:2; opacity:.32; transform:translateX(-38%) rotateY(24deg) scale(.82); filter:blur(2px) brightness(.7); }
     .artist.is-leaving-right { z-index:4; opacity:0; transform:translateX(-115%) rotateY(-38deg) scale(.78); }
     .artist.is-leaving-left { z-index:4; opacity:0; transform:translateX(115%) rotateY(38deg) scale(.78); }
+    .artist.is-entering-from-right { z-index:5; opacity:1; transform:translateX(115%) rotateY(38deg) scale(.78); }
+    .artist.is-entering-from-left { z-index:5; opacity:1; transform:translateX(-115%) rotateY(-38deg) scale(.78); }
     .artist::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(120deg,transparent 25%,#ffffff18 42%,transparent 58%),radial-gradient(circle at 15% 15%,#e54cffaa 0 1px,transparent 3px),radial-gradient(circle at 82% 22%,#59ccff 0 1px,transparent 3px); background-size:auto,100% 100%,100% 100%; transform:translateX(-130%); }
     .artist.is-active::after { animation:imageShine 4.8s ease-in-out infinite; }
     .artist img { display:block; width:100%; height:clamp(260px,48vh,430px); object-fit:contain; object-position:center; background:#090b19; transition:transform 5s ease; }
@@ -166,14 +168,26 @@
       isAnimating = true;
 
       slides.forEach(function (slide, slideIndex) {
-        slide.classList.remove('is-active', 'is-before', 'is-after', 'is-leaving-left', 'is-leaving-right');
+        slide.classList.remove('is-active', 'is-before', 'is-after', 'is-leaving-left', 'is-leaving-right', 'is-entering-from-left', 'is-entering-from-right');
       });
 
-      slides[previousIndex].classList.add(moveDirection > 0 ? 'is-leaving-right' : 'is-leaving-left');
-      slides[nextIndex].classList.add('is-active');
+      if (moveDirection > 0) {
+        slides[previousIndex].classList.add('is-leaving-right');
+        slides[nextIndex].classList.add('is-entering-from-right');
+      } else {
+        slides[previousIndex].classList.add('is-leaving-left');
+        slides[nextIndex].classList.add('is-entering-from-left');
+      }
       slides[(nextIndex - 1 + slides.length) % slides.length].classList.add('is-before');
       slides[(nextIndex + 1) % slides.length].classList.add('is-after');
       currentIndex = nextIndex;
+
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          slides[nextIndex].classList.remove('is-entering-from-left', 'is-entering-from-right');
+          slides[nextIndex].classList.add('is-active');
+        });
+      });
 
       counter.textContent = (currentIndex + 1) + ' من ' + slides.length;
       Array.from(dots.children).forEach(function (dot, dotIndex) {
@@ -183,7 +197,7 @@
 
       window.setTimeout(function () {
         slides.forEach(function (slide, slideIndex) {
-          slide.classList.remove('is-leaving-left', 'is-leaving-right');
+          slide.classList.remove('is-leaving-left', 'is-leaving-right', 'is-entering-from-left', 'is-entering-from-right');
           if (slideIndex !== currentIndex && slideIndex !== (currentIndex - 1 + slides.length) % slides.length && slideIndex !== (currentIndex + 1) % slides.length) {
             slide.className = 'artist';
           }
