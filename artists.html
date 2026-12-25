@@ -44,8 +44,8 @@
     @keyframes imageShine { 0%,45%{transform:translateX(-130%);opacity:0} 55%{opacity:1} 75%,100%{transform:translateX(130%);opacity:0} }
     @keyframes imageFloat { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.025) translateY(-4px)} }
     .artist-info { padding:12px; text-align:center; }
-    .artist-info h2 { margin:0 0 4px; color:#fff0b1; font-size:20px; }
-    .artist-info p { margin:0; color:var(--muted); }
+    .artist-info h2 { margin:0; color:#fff0b1; font-size:20px; }
+    .artist-info p { margin:10px 0 0; color:var(--muted); line-height:1.6; }
     .carousel-controls { display:grid; grid-template-columns:48px 1fr 48px; align-items:center; gap:12px; margin-top:14px; direction:ltr; }
     .carousel-arrow { width:48px; height:48px; border:1px solid #55cfff88; border-radius:50%; background:#11182fdd; color:#fff; font-size:24px; cursor:pointer; box-shadow:0 0 14px #55cfff55; transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease; }
     .carousel-arrow:hover { transform:scale(1.08); border-color:#c77bff; box-shadow:0 0 22px #c77bff99,0 0 30px #55cfff55; }
@@ -140,11 +140,9 @@
   <section class="artists" id="dancerCarousel" aria-label="الرقاصات" aria-roledescription="عارض صور">
     <article class="artist is-active" role="group" aria-roledescription="شريحة">
       <img src="images/dancer-1.jpeg" alt="راقصة 1" width="600" height="600">
-      <div class="artist-info"><h2>راقصة 1</h2><p>استعراض راقص</p></div>
     </article>
     <article class="artist is-after" role="group" aria-roledescription="شريحة">
       <img src="images/dancer-2.jpeg" alt="راقصة 2" width="600" height="600">
-      <div class="artist-info"><h2>راقصة 2</h2><p>استعراض راقص</p></div>
     </article>
     <article class="artist" role="group" aria-roledescription="شريحة">
       <img src="images/dancer-3.jpeg" alt="راقصة 3" width="600" height="600">
