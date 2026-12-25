@@ -28,12 +28,17 @@
     .kicker { display:inline-block; border:1px solid #c77bff; border-radius:999px; padding:8px 16px; color:#f3dcff; font-size:13px; letter-spacing:1px; }
     h1 { margin:16px 0 8px; color:var(--gold); font-family:"Marhey","Cairo",sans-serif; font-size:clamp(34px,8vw,56px); line-height:1.35; }
     .hero p { max-width:520px; margin:0 auto; color:#f5dfaa; line-height:1.9; }
-    .artists { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .artists { width:min(100%,420px); margin:0 auto; touch-action:pan-y; }
     .artist { overflow:hidden; border:1px solid #ffffff20; border-radius:22px; background:#121426dd; box-shadow:0 12px 30px #0003; }
-    .artist img { display:block; width:100%; height:auto; object-fit:cover; object-position:center; background:#090b19; }
+    .artist[hidden] { display:none; }
+    .artist img { display:block; width:100%; height:clamp(260px,48vh,430px); object-fit:contain; object-position:center; background:#090b19; }
     .artist-info { padding:12px; text-align:center; }
     .artist-info h2 { margin:0 0 4px; color:#fff0b1; font-size:20px; }
     .artist-info p { margin:0; color:var(--muted); }
+    .carousel-controls { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:14px; direction:ltr; }
+    .carousel-controls button { min-width:46px; min-height:44px; border:1px solid #55cfff88; border-radius:999px; color:#fff; background:#11182f; font:inherit; font-size:22px; cursor:pointer; }
+    .carousel-controls button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .slide-count { min-width:64px; color:#b9efff; text-align:center; }
     .actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:24px; }
     .action { display:inline-block; padding:12px 18px; border-radius:999px; color:#17100a; background:linear-gradient(105deg,#f7dc52,#d79b10); text-decoration:none; font-weight:900; box-shadow:0 10px 28px #e7b52a38; }
     .action.secondary { color:#fff; border:1px solid #55cfff; background:#11182f; box-shadow:0 0 14px #55cfff55; }
@@ -43,7 +48,6 @@
       .topbar { grid-template-columns:38px 1fr 76px; }
       .logo-shell { width:76px; height:76px; }
       .logo { width:70px; height:70px; }
-      .artists { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     }
   </style>
 </head>
@@ -61,36 +65,36 @@
     <p>استعد لأقوى سهرة في القاهرة مع نجوم المطربين والرقصات على المسرح.</p>
   </section>
 
-  <section class="artists" aria-label="المطربين والرقاصات">
-    <article class="artist">
+  <section class="artists" id="artistCarousel" aria-label="المطربين والرقاصات" aria-roledescription="عارض صور">
+    <article class="artist" role="group" aria-roledescription="شريحة">
       <img src="images/ahmed-sheba.jpeg" alt="النجم أحمد شيبه" width="600" height="600">
       <div class="artist-info">
         <h2>أحمد شيبه</h2>
         <p>مطرب السهرات والمهرجانات</p>
       </div>
     </article>
-    <article class="artist">
+    <article class="artist" role="group" aria-roledescription="شريحة" hidden>
       <img src="images/rahma-mohsen.jpeg" alt="الفنانة رحمة محسن" width="600" height="600">
       <div class="artist-info">
         <h2>رحمة محسن</h2>
         <p>مطربة ومغنية</p>
       </div>
     </article>
-    <article class="artist">
+    <article class="artist" role="group" aria-roledescription="شريحة" hidden>
       <img src="images/reda-el-behrawy.jpeg" alt="النجم رضا البحراوي" width="600" height="600">
       <div class="artist-info">
         <h2>رضا البحراوي</h2>
         <p>مطرب المهرجانات</p>
       </div>
     </article>
-    <article class="artist">
+    <article class="artist" role="group" aria-roledescription="شريحة" hidden>
       <img src="images/essam-sasa.jpeg" alt="النجم عصام صاصا" width="600" height="600">
       <div class="artist-info">
         <h2>عصام صاصا</h2>
         <p>مطرب المهرجانات</p>
       </div>
     </article>
-    <article class="artist">
+    <article class="artist" role="group" aria-roledescription="شريحة" hidden>
       <img src="images/ahmed-moza.jpeg" alt="النجم أحمد موزة" width="600" height="600">
       <div class="artist-info">
         <h2>أحمد موزة</h2>
@@ -98,6 +102,11 @@
       </div>
     </article>
   </section>
+  <div class="carousel-controls" aria-label="تقليب صور النجوم">
+    <button id="previousArtist" type="button" aria-label="الصورة السابقة">‹</button>
+    <span class="slide-count" id="slideCount" aria-live="polite">1 من 5</span>
+    <button id="nextArtist" type="button" aria-label="الصورة التالية">›</button>
+  </div>
 
   <div class="actions">
     <a class="action" href="index.html#booking">احجز ليلتك الآن</a>
@@ -105,5 +114,38 @@
   </div>
   <footer>© Night Club — Nights of Cairo</footer>
 </main>
+<script>
+  (function () {
+    const carousel = document.getElementById('artistCarousel');
+    const slides = Array.from(carousel.querySelectorAll('.artist'));
+    const counter = document.getElementById('slideCount');
+    let currentIndex = 0;
+    let touchStartX = null;
+
+    function showSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, slideIndex) {
+        slide.hidden = slideIndex !== currentIndex;
+      });
+      counter.textContent = (currentIndex + 1) + ' من ' + slides.length;
+    }
+
+    document.getElementById('previousArtist').addEventListener('click', function () {
+      showSlide(currentIndex - 1);
+    });
+    document.getElementById('nextArtist').addEventListener('click', function () {
+      showSlide(currentIndex + 1);
+    });
+    carousel.addEventListener('touchstart', function (event) {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    carousel.addEventListener('touchend', function (event) {
+      if (touchStartX === null) return;
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(distance) > 45) showSlide(currentIndex + (distance > 0 ? -1 : 1));
+    }, { passive: true });
+  }());
+</script>
 </body>
 </html>

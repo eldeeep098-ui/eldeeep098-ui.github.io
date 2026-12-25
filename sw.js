@@ -1,10 +1,14 @@
-const CACHE_NAME = 'night-club-cairo-v2';
+const CACHE_NAME = 'night-club-cairo-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './artists.html',
   './manifest.webmanifest',
   './images/ahmed-sheba.jpeg',
+  './images/rahma-mohsen.jpeg',
+  './images/reda-el-behrawy.jpeg',
+  './images/essam-sasa.jpeg',
+  './images/ahmed-moza.jpeg',
   './images/night-club-logo.png',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
