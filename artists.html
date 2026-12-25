@@ -28,14 +28,29 @@
     .kicker { display:inline-block; border:1px solid #c77bff; border-radius:999px; padding:8px 16px; color:#f3dcff; font-size:13px; letter-spacing:1px; }
     h1 { margin:16px 0 8px; color:var(--gold); font-family:"Marhey","Cairo",sans-serif; font-size:clamp(34px,8vw,56px); line-height:1.35; }
     .hero p { max-width:520px; margin:0 auto; color:#f5dfaa; line-height:1.9; }
-    .artists { width:min(100%,420px); margin:0 auto; touch-action:pan-y; }
-    .artist { overflow:hidden; border:1px solid #ffffff20; border-radius:22px; background:#121426dd; box-shadow:0 12px 30px #0003; }
-    .artist[hidden] { display:none; }
-    .artist img { display:block; width:100%; height:clamp(260px,48vh,430px); object-fit:contain; object-position:center; background:#090b19; }
+    .artists { position:relative; width:min(100%,420px); height:clamp(390px,64vh,560px); margin:0 auto; perspective:1200px; touch-action:pan-y; isolation:isolate; }
+    .artist { position:absolute; inset:0; overflow:hidden; border:1px solid #ffffff20; border-radius:22px; background:#121426dd; box-shadow:0 12px 30px #0003; opacity:0; pointer-events:none; transform:translateX(0) rotateY(18deg) scale(.82); transition:transform .72s cubic-bezier(.2,.75,.25,1),opacity .45s ease,filter .45s ease; filter:blur(3px) brightness(.65); transform-style:preserve-3d; }
+    .artist.is-active { z-index:3; opacity:1; pointer-events:auto; transform:translateX(0) rotateY(0) scale(1); filter:none; box-shadow:0 18px 45px #0009,0 0 28px #c77bff33; }
+    .artist.is-before { z-index:2; opacity:.32; transform:translateX(38%) rotateY(-24deg) scale(.82); filter:blur(2px) brightness(.7); }
+    .artist.is-after { z-index:2; opacity:.32; transform:translateX(-38%) rotateY(24deg) scale(.82); filter:blur(2px) brightness(.7); }
+    .artist.is-leaving-right { z-index:4; opacity:0; transform:translateX(-115%) rotateY(-38deg) scale(.78); }
+    .artist.is-leaving-left { z-index:4; opacity:0; transform:translateX(115%) rotateY(38deg) scale(.78); }
+    .artist::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(120deg,transparent 25%,#ffffff18 42%,transparent 58%),radial-gradient(circle at 15% 15%,#e54cffaa 0 1px,transparent 3px),radial-gradient(circle at 82% 22%,#59ccff 0 1px,transparent 3px); background-size:auto,100% 100%,100% 100%; transform:translateX(-130%); }
+    .artist.is-active::after { animation:imageShine 4.8s ease-in-out infinite; }
+    .artist img { display:block; width:100%; height:clamp(260px,48vh,430px); object-fit:contain; object-position:center; background:#090b19; transition:transform 5s ease; }
+    .artist.is-active img { animation:imageFloat 5s ease-in-out infinite; }
+    @keyframes imageShine { 0%,45%{transform:translateX(-130%);opacity:0} 55%{opacity:1} 75%,100%{transform:translateX(130%);opacity:0} }
+    @keyframes imageFloat { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.025) translateY(-4px)} }
     .artist-info { padding:12px; text-align:center; }
     .artist-info h2 { margin:0 0 4px; color:#fff0b1; font-size:20px; }
     .artist-info p { margin:0; color:var(--muted); }
-    .slide-count { margin-top:14px; color:#b9efff; text-align:center; direction:ltr; }
+    .carousel-controls { display:grid; grid-template-columns:48px 1fr 48px; align-items:center; gap:12px; margin-top:14px; direction:ltr; }
+    .carousel-arrow { width:48px; height:48px; border:1px solid #55cfff88; border-radius:50%; background:#11182fdd; color:#fff; font-size:24px; cursor:pointer; box-shadow:0 0 14px #55cfff55; transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease; }
+    .carousel-arrow:hover { transform:scale(1.08); border-color:#c77bff; box-shadow:0 0 22px #c77bff99,0 0 30px #55cfff55; }
+    .slide-dots { display:flex; align-items:center; justify-content:center; gap:8px; direction:ltr; }
+    .slide-dot { width:8px; height:8px; padding:0; border:1px solid #d7d7ec66; border-radius:999px; background:#777891; cursor:pointer; transition:width .35s ease,background .35s ease,box-shadow .35s ease; }
+    .slide-dot.is-active { width:28px; background:linear-gradient(90deg,#59ccff,#c77bff); border-color:transparent; box-shadow:0 0 12px #59ccff99; }
+    .slide-count { margin-top:8px; color:#b9efff; text-align:center; direction:ltr; font-size:13px; }
     .actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:24px; }
     .action { display:inline-block; padding:12px 18px; border-radius:999px; color:#17100a; background:linear-gradient(105deg,#f7dc52,#d79b10); text-decoration:none; font-weight:900; box-shadow:0 10px 28px #e7b52a38; }
     .action.secondary { color:#fff; border:1px solid #55cfff; background:#11182f; box-shadow:0 0 14px #55cfff55; }
@@ -45,6 +60,12 @@
       .topbar { grid-template-columns:38px 1fr 76px; }
       .logo-shell { width:76px; height:76px; }
       .logo { width:70px; height:70px; }
+      .artists { height:clamp(390px,58vh,520px); }
+      .artist.is-before { transform:translateX(34%) rotateY(-20deg) scale(.78); }
+      .artist.is-after { transform:translateX(-34%) rotateY(20deg) scale(.78); }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .artist,.artist img,.carousel-arrow { animation:none; transition:none; }
     }
   </style>
 </head>
@@ -63,35 +84,35 @@
   </section>
 
   <section class="artists" id="artistCarousel" aria-label="المطربين والرقاصات" aria-roledescription="عارض صور">
-    <article class="artist" role="group" aria-roledescription="شريحة">
+    <article class="artist is-active" role="group" aria-roledescription="شريحة">
       <img src="images/ahmed-sheba.jpeg" alt="النجم أحمد شيبه" width="600" height="600">
       <div class="artist-info">
         <h2>أحمد شيبه</h2>
         <p>مطرب السهرات والمهرجانات</p>
       </div>
     </article>
-    <article class="artist" role="group" aria-roledescription="شريحة" hidden>
+    <article class="artist is-after" role="group" aria-roledescription="شريحة">
       <img src="images/rahma-mohsen.jpeg" alt="الفنانة رحمة محسن" width="600" height="600">
       <div class="artist-info">
         <h2>رحمة محسن</h2>
         <p>مطربة ومغنية</p>
       </div>
     </article>
-    <article class="artist" role="group" aria-roledescription="شريحة" hidden>
+    <article class="artist" role="group" aria-roledescription="شريحة">
       <img src="images/reda-el-behrawy.jpeg" alt="النجم رضا البحراوي" width="600" height="600">
       <div class="artist-info">
         <h2>رضا البحراوي</h2>
         <p>مطرب المهرجانات</p>
       </div>
     </article>
-    <article class="artist" role="group" aria-roledescription="شريحة" hidden>
+    <article class="artist" role="group" aria-roledescription="شريحة">
       <img src="images/essam-sasa.jpeg" alt="النجم عصام صاصا" width="600" height="600">
       <div class="artist-info">
         <h2>عصام صاصا</h2>
         <p>مطرب المهرجانات</p>
       </div>
     </article>
-    <article class="artist" role="group" aria-roledescription="شريحة" hidden>
+    <article class="artist is-before" role="group" aria-roledescription="شريحة">
       <img src="images/ahmed-moza.jpeg" alt="النجم أحمد موزة" width="600" height="600">
       <div class="artist-info">
         <h2>أحمد موزة</h2>
@@ -99,6 +120,11 @@
       </div>
     </article>
   </section>
+  <div class="carousel-controls" aria-label="أزرار التنقل بين النجوم">
+    <button class="carousel-arrow" id="nextArtist" type="button" aria-label="النجم التالي">›</button>
+    <div class="slide-dots" id="slideDots" aria-label="اختيار النجم"></div>
+    <button class="carousel-arrow" id="previousArtist" type="button" aria-label="النجم السابق">‹</button>
+  </div>
   <div class="slide-count" id="slideCount" aria-live="polite">1 من 5</div>
 
   <div class="actions">
@@ -112,22 +138,73 @@
     const carousel = document.getElementById('artistCarousel');
     const slides = Array.from(carousel.querySelectorAll('.artist'));
     const counter = document.getElementById('slideCount');
+    const dots = document.getElementById('slideDots');
+    const previousButton = document.getElementById('previousArtist');
+    const nextButton = document.getElementById('nextArtist');
     let currentIndex = 0;
     let touchStartX = null;
     let autoplayTimer = null;
+    let isAnimating = false;
 
-    function showSlide(index) {
-      currentIndex = (index + slides.length) % slides.length;
-      slides.forEach(function (slide, slideIndex) {
-        slide.hidden = slideIndex !== currentIndex;
+    slides.forEach(function (_, index) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slide-dot';
+      dot.setAttribute('aria-label', 'عرض النجم ' + (index + 1));
+      dot.addEventListener('click', function () {
+        if (index !== currentIndex) showSlide(index);
       });
+      dots.appendChild(dot);
+    });
+
+    function showSlide(index, direction) {
+      if (isAnimating) return;
+      const nextIndex = (index + slides.length) % slides.length;
+      if (nextIndex === currentIndex) return;
+      const previousIndex = currentIndex;
+      const moveDirection = direction || (nextIndex > previousIndex ? 1 : -1);
+      isAnimating = true;
+
+      slides.forEach(function (slide, slideIndex) {
+        slide.classList.remove('is-active', 'is-before', 'is-after', 'is-leaving-left', 'is-leaving-right');
+      });
+
+      slides[previousIndex].classList.add(moveDirection > 0 ? 'is-leaving-right' : 'is-leaving-left');
+      slides[nextIndex].classList.add('is-active');
+      slides[(nextIndex - 1 + slides.length) % slides.length].classList.add('is-before');
+      slides[(nextIndex + 1) % slides.length].classList.add('is-after');
+      currentIndex = nextIndex;
+
       counter.textContent = (currentIndex + 1) + ' من ' + slides.length;
+      Array.from(dots.children).forEach(function (dot, dotIndex) {
+        dot.classList.toggle('is-active', dotIndex === currentIndex);
+        dot.setAttribute('aria-current', dotIndex === currentIndex ? 'true' : 'false');
+      });
+
+      window.setTimeout(function () {
+        slides.forEach(function (slide, slideIndex) {
+          slide.classList.remove('is-leaving-left', 'is-leaving-right');
+          if (slideIndex !== currentIndex && slideIndex !== (currentIndex - 1 + slides.length) % slides.length && slideIndex !== (currentIndex + 1) % slides.length) {
+            slide.className = 'artist';
+          }
+        });
+        isAnimating = false;
+      }, 720);
+    }
+
+    function resetSlideClasses() {
+      slides.forEach(function (slide, slideIndex) {
+        slide.className = 'artist';
+        if (slideIndex === currentIndex) slide.classList.add('is-active');
+        else if (slideIndex === (currentIndex - 1 + slides.length) % slides.length) slide.classList.add('is-before');
+        else if (slideIndex === (currentIndex + 1) % slides.length) slide.classList.add('is-after');
+      });
     }
 
     function startAutoplay() {
       if (autoplayTimer || document.hidden) return;
       autoplayTimer = window.setInterval(function () {
-        showSlide(currentIndex + 1);
+        showSlide(currentIndex + 1, 1);
       }, 4000);
     }
 
@@ -145,9 +222,21 @@
       if (touchStartX === null) return;
       const distance = event.changedTouches[0].clientX - touchStartX;
       touchStartX = null;
-      if (Math.abs(distance) > 45) showSlide(currentIndex + (distance > 0 ? -1 : 1));
+      if (Math.abs(distance) > 45) {
+        showSlide(currentIndex + (distance > 0 ? -1 : 1), distance > 0 ? -1 : 1);
+      }
       startAutoplay();
     }, { passive: true });
+    previousButton.addEventListener('click', function () {
+      stopAutoplay();
+      showSlide(currentIndex - 1, -1);
+      startAutoplay();
+    });
+    nextButton.addEventListener('click', function () {
+      stopAutoplay();
+      showSlide(currentIndex + 1, 1);
+      startAutoplay();
+    });
     carousel.addEventListener('mouseenter', stopAutoplay);
     carousel.addEventListener('mouseleave', startAutoplay);
     document.addEventListener('visibilitychange', function () {
@@ -155,6 +244,9 @@
       else startAutoplay();
     });
 
+    resetSlideClasses();
+    dots.firstElementChild.classList.add('is-active');
+    dots.firstElementChild.setAttribute('aria-current', 'true');
     startAutoplay();
   }());
 </script>
