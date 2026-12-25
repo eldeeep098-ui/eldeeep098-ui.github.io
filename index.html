@@ -78,6 +78,22 @@
     .discount-price ins { color:#ffd52f; text-decoration:none; }
     .included { color:#c2c4d6; line-height:1.7; font-size:13px; }
     .book { display:block; margin-top:14px; padding:12px; border-radius:12px; background:linear-gradient(100deg,var(--pink),#a52cff); color:white; text-align:center; text-decoration:none; font-weight:bold; }
+    .venue-carousel { position:relative; width:min(100%,520px); height:430px; margin:20px auto 0; perspective:1200px; touch-action:pan-y; }
+    .venue-carousel .venue { position:absolute; inset:0; width:100%; opacity:0; pointer-events:none; transform:translateX(0) scale(.86) rotateY(18deg); transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .35s ease; }
+    .venue-carousel .venue.is-active { z-index:3; opacity:1; pointer-events:auto; transform:translateX(0) scale(1) rotateY(0); }
+    .venue-carousel .venue.is-before { z-index:2; opacity:.22; transform:translateX(32%) scale(.82) rotateY(-20deg); }
+    .venue-carousel .venue.is-after { z-index:2; opacity:.22; transform:translateX(-32%) scale(.82) rotateY(20deg); }
+    .venue-controls { display:grid; grid-template-columns:48px 1fr 48px; align-items:center; gap:12px; direction:ltr; max-width:520px; margin:-6px auto 0; }
+    .venue-arrow { width:48px; height:48px; border:1px solid #55cfff88; border-radius:50%; background:#11182f; color:#fff; font-size:24px; box-shadow:0 0 14px #55cfff55; }
+    .venue-dots { display:flex; justify-content:center; gap:8px; direction:ltr; }
+    .venue-dot { width:8px; height:8px; padding:0; border:0; border-radius:999px; background:#777891; transition:.3s ease; }
+    .venue-dot.is-active { width:28px; background:linear-gradient(90deg,#59ccff,#c77bff); box-shadow:0 0 12px #59ccff99; }
+    .venue-name { position:absolute; right:14px; bottom:14px; z-index:4; margin:0; font-size:24px; text-shadow:0 2px 8px #000; }
+    .booking-modal { position:fixed; z-index:1000; inset:0; display:none; align-items:center; justify-content:center; padding:16px; background:#050610cc; backdrop-filter:blur(10px); overflow-y:auto; }
+    .booking-modal.is-open { display:flex; }
+    .booking-modal .card { width:min(520px,100%); max-height:calc(100vh - 32px); margin:0; overflow-y:auto; position:relative; }
+    .booking-modal[hidden] { display:none; }
+    .modal-close { position:absolute; top:10px; left:10px; width:38px; height:38px; border:1px solid #ffffff35; border-radius:50%; background:#17192e; color:#fff; font-size:20px; }
     .booking-form { display:grid; gap:13px; margin-top:18px; }
     .booking-form label { display:grid; gap:7px; font-weight:bold; font-size:14px; }
     input, select { width:100%; min-height:52px; padding:12px 14px; border:1px solid #ffffff24; border-radius:12px; background:#090b19; color:white; font:inherit; direction:rtl; }
@@ -89,7 +105,7 @@
     .phone a[href^="tel:"] { color:#75f5a1; border-color:#25d36688; box-shadow:0 0 10px #25d36655; animation:phoneNumberShake 1.6s ease-in-out infinite; }
     @keyframes phoneNumberShake { 0%,80%,100%{transform:translateX(0) rotate(0)} 84%{transform:translateX(-1px) rotate(-1deg)} 88%{transform:translateX(1px) rotate(1deg)} 92%{transform:translateX(-1px) rotate(-1deg)} 96%{transform:translateX(1px) rotate(1deg)} }
     footer { text-align:center; color:#898ba6; font-size:13px; padding:18px 0 0; }
-    @media(max-width:560px){ main{padding-inline:0}.hero{border-radius:0 0 20px 20px}.venues{grid-template-columns:1fr}.card{margin-inline:12px}.topbar{grid-template-columns:38px 1fr 76px}.logo-shell{width:76px;height:76px}.logo{width:70px;height:70px}.year{width:48px;height:48px}.brand{min-height:66px}.hero-content{padding:10px} }
+    @media(max-width:560px){ main{padding-inline:0}.hero{border-radius:0 0 20px 20px}.venues{grid-template-columns:1fr}.card{margin-inline:12px}.topbar{grid-template-columns:38px 1fr 76px}.logo-shell{width:76px;height:76px}.logo{width:70px;height:70px}.year{width:48px;height:48px}.brand{min-height:66px}.hero-content{padding:10px}.venue-carousel{height:430px}.venue-carousel .venue.is-before{transform:translateX(28%) scale(.78) rotateY(-16deg)}.venue-carousel .venue.is-after{transform:translateX(-28%) scale(.78) rotateY(16deg)} }
     @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto}.brand,.logo-shell,.logo-shell:before,.new-year-message,.primary,.primary:before,.explore,.price > span,.phone a[href^="tel:"]{animation:none}.social a,.primary,.explore{transition:none} }
   </style>
 </head>
@@ -106,7 +122,7 @@
       <h1>سهرتك المميزة<br>بتبدأ من هنا</h1>
       <p class="intro">أجواء راقية، موسيقى حلوة، وتجربة تستحق الليلة.<br>اختار مكانك واحجز بسهولة في دقائق.</p>
       <div class="new-year"><div class="year">2027</div><span class="new-year-message" lang="en" dir="ltr">Happy New Year</span></div>
-      <a class="primary" href="#booking"><span>احجز ليلتك الآن</span> <span aria-hidden="true">←</span></a>
+      <button class="primary" id="heroBooking" type="button"><span>احجز ليلتك الآن</span> <span aria-hidden="true">←</span></button>
       <a class="explore" href="#venues">اكتشف أماكن السهر والأسعار</a>
     </div>
     <div class="social">
@@ -129,36 +145,45 @@
   <section class="card" id="venues">
     <h2>أسعار تذاكر الدخول 🎟️</h2>
     <p>اختار المكان ونوع التيكت المناسب ليك. الأسعار تشمل المشروبات والضيافة الموضحة.</p>
-    <div class="venues">
-      <article class="venue">
-        <div class="venue-head"><img src="images/agouza-nightclub.jpeg" alt="أجواء السهر والإضاءة في مكان العجوزة" loading="lazy"><h3>العجوزة</h3></div>
+    <div class="venue-carousel" id="venueCarousel">
+      <article class="venue is-active" data-location="العجوزة" role="group" aria-label="العجوزة">
+        <div class="venue-head"><img src="images/agouza-nightclub.jpeg" alt="أجواء السهر والإضاءة في مكان العجوزة" loading="lazy"><h3 class="venue-name">العجوزة</h3></div>
         <div class="venue-body">
           <div class="price"><span lang="en" dir="ltr">Ticket</span><strong>1000 ج</strong></div><div class="included">شاملة مشروبين + طبق فاكهة ومكسرات.</div>
           <div class="price"><span>VIP</span><strong class="discount-price"><del>2000 ج</del><ins>1500 ج</ins></strong></div><div class="included">شاملة 3 مشروبات فرى + طبق فاكهة ومكسرات.</div>
-          <a class="book" href="#booking" data-location="العجوزة">احجز الآن</a>
+          <button class="book open-booking" type="button" data-location="العجوزة">احجز في العجوزة</button>
         </div>
       </article>
-      <article class="venue">
-        <div class="venue-head"><img src="images/mohandessin-venue.jpeg" alt="واجهة المكان في المهندسين" loading="lazy"><h3>المهندسين</h3></div>
+      <article class="venue is-after" data-location="المهندسين" role="group" aria-label="المهندسين">
+        <div class="venue-head"><img src="images/mohandessin-venue.jpeg" alt="واجهة المكان في المهندسين" loading="lazy"><h3 class="venue-name">المهندسين</h3></div>
         <div class="venue-body">
           <div class="price"><span lang="en" dir="ltr">Ticket</span><strong>1500 ج</strong></div><div class="included">شاملة مشروبين + طبق فاكهة ومكسرات.</div>
           <div class="price"><span>VIP</span><strong class="discount-price"><del>2500 ج</del><ins>2000 ج</ins></strong></div><div class="included">شاملة 3 مشروبات فرى + طبق فاكهة ومكسرات.</div>
-          <a class="book" href="#booking" data-location="المهندسين">احجز الآن</a>
+          <button class="book open-booking" type="button" data-location="المهندسين">احجز في المهندسين</button>
         </div>
       </article>
-      <article class="venue">
-        <div class="venue-head"><img src="images/giza-nightclub.jpeg" alt="أجواء السهر في مكان الجيزة" loading="lazy"><h3>الجيزة</h3></div>
+      <article class="venue is-before" data-location="الجيزة" role="group" aria-label="الجيزة">
+        <div class="venue-head"><img src="images/giza-nightclub.jpeg" alt="أجواء السهر في مكان الجيزة" loading="lazy"><h3 class="venue-name">الجيزة</h3></div>
         <div class="venue-body">
           <div class="price"><span lang="en" dir="ltr">Ticket</span><strong>1000 ج</strong></div><div class="included">شاملة مشروبين + طبق فاكهة ومكسرات.</div>
           <div class="price"><span>VIP</span><strong class="discount-price"><del>2000 ج</del><ins>1500 ج</ins></strong></div><div class="included">شاملة 3 مشروبات فرى + طبق فاكهة ومكسرات.</div>
-          <a class="book" href="#booking" data-location="الجيزة">احجز الآن</a>
+          <button class="book open-booking" type="button" data-location="الجيزة">احجز في الجيزة</button>
         </div>
       </article>
     </div>
+    <div class="venue-controls" aria-label="التنقل بين الأماكن">
+      <button class="venue-arrow" id="nextVenue" type="button" aria-label="المكان التالي">›</button>
+      <div class="venue-dots" id="venueDots"></div>
+      <button class="venue-arrow" id="previousVenue" type="button" aria-label="المكان السابق">‹</button>
+    </div>
     <div class="phone"><a class="pill" href="tel:+201027316828">📞 +20 102 731 6828</a><span class="pill">🕗 يوميًا من 8 مساءً إلى 7 صباحًا</span></div>
   </section>
-  <section class="card" id="booking">
-    <h2>احجز ليلتك 🎟️</h2>
+  <footer>© Night Club — Nights of Cairo</footer>
+</main>
+<div class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" hidden>
+  <section class="card">
+    <button class="modal-close" id="closeBooking" type="button" aria-label="إغلاق">×</button>
+    <h2 id="bookingTitle">احجز ليلتك 🎟️</h2>
     <p>املأ البيانات، وهيتفتح واتساب برسالة حجز جاهزة.</p>
     <form class="booking-form" id="bookingForm">
       <label>اسمك<input name="guestName" maxlength="80" required placeholder="اكتب اسمك"></label>
@@ -173,10 +198,81 @@
       <button class="primary" type="submit">📲 إرسال طلب الحجز على واتساب</button>
     </form>
   </section>
-  <footer>© Night Club — Nights of Cairo</footer>
-</main>
+</div>
 <script>
-document.querySelectorAll('.book').forEach(function(link){link.addEventListener('click',function(){document.querySelector('[name="location"]').value=link.dataset.location;});});
+const venueCarousel = document.getElementById('venueCarousel');
+const venueSlides = Array.from(venueCarousel.querySelectorAll('.venue'));
+const venueDots = document.getElementById('venueDots');
+const nextVenue = document.getElementById('nextVenue');
+const previousVenue = document.getElementById('previousVenue');
+let venueIndex = 0;
+let venueTouchStart = null;
+
+venueSlides.forEach(function (slide, index) {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.className = 'venue-dot';
+  dot.setAttribute('aria-label', 'عرض مكان ' + slide.dataset.location);
+  dot.addEventListener('click', function () { showVenue(index); });
+  venueDots.appendChild(dot);
+});
+
+function showVenue(index) {
+  venueIndex = (index + venueSlides.length) % venueSlides.length;
+  venueSlides.forEach(function (slide, slideIndex) {
+    slide.classList.remove('is-active', 'is-before', 'is-after');
+    if (slideIndex === venueIndex) slide.classList.add('is-active');
+    else if (slideIndex === (venueIndex - 1 + venueSlides.length) % venueSlides.length) slide.classList.add('is-before');
+    else if (slideIndex === (venueIndex + 1) % venueSlides.length) slide.classList.add('is-after');
+  });
+  Array.from(venueDots.children).forEach(function (dot, dotIndex) {
+    dot.classList.toggle('is-active', dotIndex === venueIndex);
+    dot.setAttribute('aria-current', dotIndex === venueIndex ? 'true' : 'false');
+  });
+}
+
+nextVenue.addEventListener('click', function () { showVenue(venueIndex + 1); });
+previousVenue.addEventListener('click', function () { showVenue(venueIndex - 1); });
+venueCarousel.addEventListener('touchstart', function (event) {
+  venueTouchStart = event.changedTouches[0].clientX;
+}, { passive: true });
+venueCarousel.addEventListener('touchend', function (event) {
+  if (venueTouchStart === null) return;
+  const distance = event.changedTouches[0].clientX - venueTouchStart;
+  venueTouchStart = null;
+  if (Math.abs(distance) > 45) showVenue(venueIndex + (distance > 0 ? -1 : 1));
+}, { passive: true });
+showVenue(0);
+
+const bookingModal = document.getElementById('bookingModal');
+const bookingLocation = document.querySelector('#bookingForm [name="location"]');
+
+function openBooking(location) {
+  if (location) bookingLocation.value = location;
+  bookingModal.hidden = false;
+  bookingModal.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('bookingForm').querySelector('[name="guestName"]').focus();
+}
+
+function closeBooking() {
+  bookingModal.classList.remove('is-open');
+  bookingModal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+document.getElementById('heroBooking').addEventListener('click', function () { openBooking(); });
+document.querySelectorAll('.open-booking').forEach(function (button) {
+  button.addEventListener('click', function () { openBooking(button.dataset.location); });
+});
+document.getElementById('closeBooking').addEventListener('click', closeBooking);
+bookingModal.addEventListener('click', function (event) {
+  if (event.target === bookingModal) closeBooking();
+});
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape' && bookingModal.classList.contains('is-open')) closeBooking();
+});
+
 document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(e.target);const m=['طلب حجز - ليالي القاهرة','الاسم: '+String(d.get('guestName')).trim(),'عدد الأفراد: '+String(d.get('guests')).trim(),'رقم التلفون: '+String(d.get('phone')).trim(),'ميعاد الوصول: '+String(d.get('arrival')).trim().replace('T',' الساعة '),'المكان: '+String(d.get('location')).trim()].join('\n');window.location.href='https://wa.me/201027316828?text='+encodeURIComponent(m);});
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
