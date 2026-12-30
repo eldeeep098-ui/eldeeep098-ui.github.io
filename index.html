@@ -177,6 +177,7 @@
           <div class="price"><span lang="en" dir="ltr">Ticket</span><strong>1500 ج</strong></div><div class="included">شاملة مشروبين + طبق فاكهة ومكسرات.</div>
           <div class="price"><span>VIP</span><strong class="discount-price"><del>2500 ج</del><ins>2000 ج</ins></strong></div><div class="included">شاملة 3 مشروبات فرى + طبق فاكهة ومكسرات.</div>
           <a class="book" href="#booking" data-location="المهندسين">احجز الآن</a>
+          <button class="watch-place" id="watchMohandessin" type="button" aria-haspopup="dialog"><span class="watch-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>شاهد المكان</span></button>
         </div>
       </article>
       <article class="venue">
@@ -218,6 +219,16 @@
     متصفحك لا يدعم تشغيل الفيديو.
   </video>
 </dialog>
+<dialog class="video-modal" id="mohandessinVideoDialog" aria-labelledby="mohandessinVideoTitle">
+  <div class="video-modal-header">
+    <h2 id="mohandessinVideoTitle">شاهد مكان المهندسين</h2>
+    <button class="video-close" id="closeMohandessinVideo" type="button" aria-label="إغلاق الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <video id="mohandessinVideo" controls playsinline preload="metadata">
+    <source src="videos/mohandessin.mp4" type="video/mp4">
+    متصفحك لا يدعم تشغيل الفيديو.
+  </video>
+</dialog>
 <script>
 document.querySelectorAll('.book').forEach(function(link){link.addEventListener('click',function(){document.querySelector('[name="location"]').value=link.dataset.location;});});
 const agouzaVideoDialog=document.getElementById('agouzaVideoDialog');
@@ -226,6 +237,12 @@ document.getElementById('watchAgouza').addEventListener('click',function(){agouz
 document.getElementById('closeAgouzaVideo').addEventListener('click',function(){agouzaVideoDialog.close();});
 agouzaVideoDialog.addEventListener('click',function(event){if(event.target===agouzaVideoDialog)agouzaVideoDialog.close();});
 agouzaVideoDialog.addEventListener('close',function(){agouzaVideo.pause();agouzaVideo.currentTime=0;});
+const mohandessinVideoDialog=document.getElementById('mohandessinVideoDialog');
+const mohandessinVideo=document.getElementById('mohandessinVideo');
+document.getElementById('watchMohandessin').addEventListener('click',function(){mohandessinVideoDialog.showModal();});
+document.getElementById('closeMohandessinVideo').addEventListener('click',function(){mohandessinVideoDialog.close();});
+mohandessinVideoDialog.addEventListener('click',function(event){if(event.target===mohandessinVideoDialog)mohandessinVideoDialog.close();});
+mohandessinVideoDialog.addEventListener('close',function(){mohandessinVideo.pause();mohandessinVideo.currentTime=0;});
 document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(e.target);const m=['طلب حجز - ليالي القاهرة','الاسم: '+String(d.get('guestName')).trim(),'عدد الأفراد: '+String(d.get('guests')).trim(),'رقم التلفون: '+String(d.get('phone')).trim(),'ميعاد الوصول: '+String(d.get('arrival')).trim().replace('T',' الساعة '),'المكان: '+String(d.get('location')).trim()].join('\n');window.location.href='https://wa.me/201027316828?text='+encodeURIComponent(m);});
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {

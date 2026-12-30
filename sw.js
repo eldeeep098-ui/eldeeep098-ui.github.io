@@ -1,4 +1,4 @@
-const CACHE_NAME = 'night-club-cairo-v6';
+const CACHE_NAME = 'night-club-cairo-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
