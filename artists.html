@@ -20,7 +20,14 @@
     main { width:min(760px,100%); max-width:760px; flex:0 0 auto; margin:0 auto!important; padding:16px 16px 48px; position:relative; left:0; right:0; direction:ltr; text-align:center; }
     .topbar,.hero,.section-divider,.artists,.carousel-controls,.slide-count,.actions,footer { direction:rtl; }
     .topbar { display:grid; grid-template-columns:44px 1fr 82px; align-items:center; gap:8px; direction:ltr; }
-    .back { color:white; text-decoration:none; font-size:28px; width:42px; height:42px; display:grid; place-items:center; }
+    .back { position:relative; width:44px; height:44px; display:grid; place-items:center; border:1px solid #55cfffaa; border-radius:50%; color:#bceeff; text-decoration:none; overflow:hidden; background:linear-gradient(145deg,#17213fee,#0a0d1bdd); box-shadow:0 0 12px #55cfff55,inset 0 1px 0 #ffffff20; isolation:isolate; animation:backGlow 2.6s ease-in-out infinite; transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+    .back svg { position:relative; z-index:2; width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 5px #59ccff88); transition:transform .25s ease; }
+    .back:before { content:""; position:absolute; inset:-55%; z-index:0; background:conic-gradient(from 0deg,transparent,#59ccff66,transparent 25%,#c77bff66,transparent 50%); animation:backOrbit 3.8s linear infinite; }
+    .back:after { content:""; position:absolute; inset:3px; z-index:1; border-radius:50%; background:linear-gradient(145deg,#18284f,#090b18); }
+    .back:hover { transform:translateX(-4px) scale(1.08); border-color:#c77bff; color:#fff; box-shadow:0 0 18px #59ccff99,0 0 28px #c77bff55; }
+    .back:hover svg { transform:translateX(-3px); }
+    @keyframes backGlow { 0%,100%{box-shadow:0 0 10px #55cfff55,inset 0 1px 0 #ffffff20} 50%{box-shadow:0 0 18px #55cfff99,0 0 24px #c77bff44,inset 0 1px 0 #ffffff35} }
+    @keyframes backOrbit { to{transform:rotate(360deg)} }
     .brand { direction:rtl; min-height:68px; padding:6px 10px; border:1px solid #55cfff; border-radius:20px; display:grid; place-items:center; background:linear-gradient(135deg,#10182bdd,#201333e8); font-size:clamp(16px,4vw,20px); font-weight:900; color:#fff0bd; line-height:1.25; text-align:center; }
     .brand b { display:block; color:#9eeaff; font-size:13px; }
     .logo-shell { position:relative; display:grid; place-items:center; width:82px; height:82px; overflow:hidden; border-radius:50%; background:radial-gradient(circle at 32% 22%,#8df2ff 0,#2799eb 25%,#1459b9 58%,#07163c 100%); box-shadow:0 0 18px #3ad9ff,0 0 34px #1478ff99; }
@@ -72,14 +79,16 @@
       .artist.is-after { transform:translateX(-34%) rotateY(20deg) scale(.78); }
     }
     @media(prefers-reduced-motion:reduce) {
-      .artist,.artist img,.carousel-arrow { animation:none; transition:none; }
+      .artist,.artist img,.carousel-arrow,.back,.back:before { animation:none; transition:none; }
     }
   </style>
 </head>
 <body>
 <main>
   <header class="topbar">
-    <a class="back" href="index.html" aria-label="الرجوع للرئيسية">→</a>
+    <a class="back" href="index.html" aria-label="الرجوع للرئيسية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5l-7 7 7 7"/><path d="M9 12h11"/></svg>
+    </a>
     <a class="brand" href="index.html" style="color:inherit;text-decoration:none">ليالي القاهرة <b>Night Club</b></a>
     <div class="logo-shell"><img class="logo" src="images/night-club-logo.png" alt="شعار ليالي القاهرة" width="76" height="76"></div>
   </header>
