@@ -41,6 +41,7 @@
     .artist::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(120deg,transparent 25%,#ffffff18 42%,transparent 58%),radial-gradient(circle at 15% 15%,#e54cffaa 0 1px,transparent 3px),radial-gradient(circle at 82% 22%,#59ccff 0 1px,transparent 3px); background-size:auto,100% 100%,100% 100%; transform:translateX(-130%); }
     .artist.is-active::after { animation:imageShine 4.8s ease-in-out infinite; }
     .artist img { display:block; width:100%; height:clamp(260px,48vh,430px); object-fit:contain; object-position:center; background:#090b19; transition:transform 5s ease; }
+    #dancerCarousel .artist img { height:100%; object-fit:cover; object-position:center 35%; }
     .artist.is-active img { animation:imageFloat 5s ease-in-out infinite; }
     @keyframes imageShine { 0%,45%{transform:translateX(-130%);opacity:0} 55%{opacity:1} 75%,100%{transform:translateX(130%);opacity:0} }
     @keyframes imageFloat { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.025) translateY(-4px)} }
@@ -147,19 +148,15 @@
     </article>
     <article class="artist" role="group" aria-roledescription="شريحة">
       <img src="images/dancer-3.jpeg" alt="راقصة 3" width="600" height="600">
-      <div class="artist-info"><h2>راقصة 3</h2><p>استعراض راقص</p></div>
     </article>
     <article class="artist" role="group" aria-roledescription="شريحة">
       <img src="images/dancer-4.jpeg" alt="راقصة 4" width="600" height="600">
-      <div class="artist-info"><h2>راقصة 4</h2><p>استعراض راقص</p></div>
     </article>
     <article class="artist" role="group" aria-roledescription="شريحة">
       <img src="images/dancer-5.jpeg" alt="راقصة 5" width="600" height="600">
-      <div class="artist-info"><h2>راقصة 5</h2><p>استعراض راقص</p></div>
     </article>
     <article class="artist is-before" role="group" aria-roledescription="شريحة">
       <img src="images/dancer-6.jpeg" alt="راقصة 6" width="600" height="600">
-      <div class="artist-info"><h2>راقصة 6</h2><p>استعراض راقص</p></div>
     </article>
   </section>
   <div class="carousel-controls" aria-label="أزرار التنقل بين الراقصات">
